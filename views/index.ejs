@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumière — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link href="/styles/pages/dashboard.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-eyebrow">Beauty Inventory</div>
+        <div class="logo-name">Lu<em>mière</em></div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Overview</div>
+        <a href="/" class="nav-link active">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+          </svg>
+          Dashboard
+        </a>
+        <div class="nav-section-label">Inventory</div>
+        <a href="/categories" class="nav-link">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path d="M4 6h16M4 10h16M4 14h10M4 18h7" />
+          </svg>
+          Categories
+        </a>
+        <a href="/products" class="nav-link">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path
+              d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
+            />
+          </svg>
+          Products
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <h1 class="page-title">Good morning, <span>Lumière</span> ✦</h1>
+        <div class="topbar-actions">
+          <a href="/products/new" class="btn btn-ghost">+ Add Product</a>
+          <a href="/categories/new" class="btn btn-primary">+ New Category</a>
+        </div>
+      </header>
+
+      <!-- CONTENT -->
+      <main class="content">
+        <!-- LOW STOCK ALERT -->
+         <% if (Number(lowStockProducts) > 0 ) { %>
+           <div class="alert-bar">
+          <span class="alert-icon">⚠️</span>
+          <span class="alert-text"
+            ><strong><%= lowStockProducts %> products</strong> are running low on stock and may need
+            restocking soon.</span
+          >
+          <a href="/products" class="alert-cta">View products →</a>
+        </div>
+         <% } %>
+
+        <!-- STATS -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Products</div>
+            <div class="stat-value"><%= totalProducts %></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Categories</div>
+            <div class="stat-value"><%= totalCategories %></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Low Stock</div>
+            <div class="stat-value"><%= lowStockProducts %></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Out of Stock</div>
+            <div class="stat-value"><%= outOfStockProducts %></div>
+          </div>
+        </div>
+
+        <!-- TABLE + CATEGORIES -->
+        <div class="two-col">
+          <!-- RECENT PRODUCTS TABLE -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Recent <em>Products</em></h2>
+              <a href="/products" class="card-link">View all →</a>
+            </div>
+            <div class="table-wrap">
+              <% if (Number(totalProducts) === 0) { %>
+                <div class="dashboard-empty">
+                  <div class="empty-state">
+                  <div class="empty-icon">🧴</div>
+                  <h3 class="empty-title">No products yet</h3>
+                  <p class="empty-desc">Start building your inventory by adding your first product.</p>
+                  <a href="/products/new" class="btn btn-primary">+ Add First Product</a>
+                </div>
+              </div>
+              <% }  else { %>
+                <table>
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Stock</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% mostRecentProducts.forEach(product => { %>
+                    <tr>
+                    <td>
+                      <div class="product-cell">
+                        <div class="product-swatch" style="background: <%= product.category_color%>">
+                          <%= product.category_icon%>
+                        </div>
+                        <div>
+                          <div class="product-name"><%= product.name %></div>
+                          <div class="product-brand"><%= product.brand %></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="category-pill"><%= product.category_name %></span></td>
+                    <td>
+                      <div class="stock-indicator">
+                        <span class="stock-dot <% if (product.quantity >= 10) { %>
+                     dot-good
+                    <% } %> <% if (product.quantity < 10) { %>
+                     dot-low
+                    <% } %> <% if (product.quantity === 0) { %>
+                     dot-out
+                    <% } %>"></span> <%= product.quantity %> units
+                      </div>
+                    </td>
+                    <td>
+                      <div class="action-btns">
+                        <a href="/products/<%= product.id %>/edit" class="icon-btn">✏️</a
+                        >
+                        <form action="/products/<%= product.id %>/delete" method="post">
+                          <button type="submit" class="icon-btn delete">🗑</a>
+                        </form>
+                      </div>
+                    </td>
+                  </tr>
+                  <% }) %>
+                </tbody>
+              </table>
+             <% } %>          
+            </div>
+          </div>
+
+          <!-- CATEGORIES PANEL -->
+          <div class="card categories-panel">
+            <div class="card-header">
+              <h2 class="card-title">By <em>Category</em></h2>
+              <a href="/categories" class="card-link">Manage →</a>
+            </div>
+            <div class="cat-list">
+              <% topCategories.forEach(category => { %>
+                 <div class="cat-item">
+                <div class="cat-left">
+                  <div class="cat-icon" style="background: <%= category.color %> ;"><%= category.icon %></div>
+                  <div>
+                    <div class="cat-name"><%= category.name %></div>
+                    <div class="cat-count"><%= category.product_count %> products</div>
+                  </div>
+                </div>
+                <div class="cat-bar-wrap">
+                  <div class="cat-bar" style="width: <%= (category.product_count/totalProducts)*100 || 0 %>%"></div>
+                </div>
+              </div>
+              <% }) %>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

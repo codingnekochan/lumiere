@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumière — <%= title %> Category</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link href="/styles/pages/categoryForm.css" rel="stylesheet" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-eyebrow">Beauty Inventory</div>
+        <div class="logo-name">Lu<em>mière</em></div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Overview</div>
+        <a href="/" class="nav-link">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+          </svg>
+          Dashboard
+        </a>
+        <div class="nav-section-label">Inventory</div>
+        <a href="/categories" class="nav-link active">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path d="M4 6h16M4 10h16M4 14h10M4 18h7" />
+          </svg>
+          Categories
+        </a>
+        <a href="/products" class="nav-link">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path
+              d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
+            />
+          </svg>
+          Products
+        </a>
+      </nav>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <a href="/categories" class="back-btn">← Categories</a>
+          <span class="back-sep">/</span>
+          <h1 class="page-title"><%= title %> <span> Category</span></h1>
+        </div>
+        <div class="topbar-actions">
+          <a href="javascript:history.back()" class="btn btn-ghost">Discard</a>
+          <button type="submit" form="category-form" class="btn btn-primary">
+            Save Category
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <form id="category-form" method="post" class="form-layout">
+          <!-- LEFT COLUMN -->
+          <div>
+            <!-- BASIC INFO -->
+            <div class="form-card">
+              <div class="card-header">
+                <div class="card-header-icon">✦</div>
+                <h2 class="card-title">Category <em>Details</em></h2>
+              </div>
+              <div class="card-body">
+                <div class="field">
+                  <label id="name" for="name"
+                    >Category Name <span class="required-star">*</span></label
+                  >
+                  <input
+                    type="text"
+                    id="cat-name-input"
+                    name="name"
+                    placeholder="e.g. Serums"
+                    value="<%= category.name %>"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label id="description" for="description">Description</label>
+                  <textarea
+                    name="description"
+                    id="cat-desc-input"
+                    maxlength="255"
+                    placeholder="What products belong here? Who is it for?"
+                  >
+<%= category.description %></textarea
+                  >
+                  <div class="field-hint" style="margin-top: 8px">
+                    Characters remaining: <span id="char-count">255</span>
+                  </div>
+                </div>
+                <input
+                  type="hidden"
+                  name="icon"
+                  id="category-icon"
+                  value="<%= category.icon || '🌹'%>"
+                />
+                <input
+                  type="hidden"
+                  name="color"
+                  id="category-colour"
+                  value="<%= category.color || '#fce4ec' %>"
+                />
+              </div>
+            </div>
+
+            <!-- ICON & COLOUR -->
+            <div class="form-card">
+              <div class="card-header">
+                <div class="card-header-icon">🎨</div>
+                <h2 class="card-title">Icon &amp; <em>Colour</em></h2>
+              </div>
+              <div class="card-body">
+                <div class="field">
+                  <label class="emoji-picker-label" for="icon"
+                    >Category Icon</label
+                  >
+                  <div class="emoji-grid" id="emoji-grid">
+                    <button
+                      type="button"
+                      class="emoji-opt selected"
+                      data-emoji="🌹"
+                      onclick="selectEmoji(this)"
+                    >
+                      🌹
+                    </button>
+                    <button
+                      type="button"
+                      class="emoji-opt"
+                      data-emoji="🧴"
+                      onclick="selectEmoji(this)"
+                    >
+                      🧴
+                    </button>
+                    <button
+                      type="button"
+                      class="emoji-opt"
+                      data-emoji="🌿"
+                      onclick="selectEmoji(this)"
+                    >
+                      🌿
+                    </button>
+                    <button
+                      type="button"
+                      class="emoji-opt"
+                      data-emoji="✨"
+                      onclick="selectEmoji(this)"
+                    >
+                      ✨
+                    </button>
+                    <button
+                      type="button"
+                      class="emoji-opt"
+                      data-emoji="💄"
+                      onclick="selectEmoji(this)"
+                    >
+                      💄
+                    </button>
+                    <button
+                      type="button"
+                      class="emoji-opt"
+                      data-emoji="🫧"
+                      onclick="selectEmoji(this)"
+                    >
+                      🫧
+                    </button>
+                    <button
+                      type="button"
+                      class="emoji-opt"
+                      data-emoji="🪷"
+                      onclick="selectEmoji(this)"
+                    >
+                      🪷
+                    </button>
+                    <button
+                      type="button"
+                      class="emoji-opt"
+                      data-emoji="🍯"
+                      onclick="selectEmoji(this)"
+                    >
+                      🍯
+                    </button>
+                    <button
+                      type="button"
+                      class="emoji-opt"
+                      data-emoji="💆"
+                      onclick="selectEmoji(this)"
+                    >
+                      💆
+                    </button>
+                    <button
+                      type="button"
+                      class="emoji-opt"
+                      data-emoji="🌸"
+                      onclick="selectEmoji(this)"
+                    >
+                      🌸
+                    </button>
+                    <button
+                      type="button"
+                      class="emoji-opt"
+                      data-emoji="🧖"
+                      onclick="selectEmoji(this)"
+                    >
+                      🧖
+                    </button>
+                    <button
+                      type="button"
+                      class="emoji-opt"
+                      data-emoji="💅"
+                      onclick="selectEmoji(this)"
+                    >
+                      💅
+                    </button>
+                    <button
+                      type="button"
+                      class="emoji-opt"
+                      data-emoji="🪞"
+                      onclick="selectEmoji(this)"
+                    >
+                      🪞
+                    </button>
+                    <button
+                      type="button"
+                      class="emoji-opt"
+                      data-emoji="🧼"
+                      onclick="selectEmoji(this)"
+                    >
+                      🧼
+                    </button>
+                    <button
+                      type="button"
+                      class="emoji-opt"
+                      data-emoji="🌙"
+                      onclick="selectEmoji(this)"
+                    >
+                      🌙
+                    </button>
+                    <button
+                      type="button"
+                      class="emoji-opt"
+                      data-emoji="☀️"
+                      onclick="selectEmoji(this)"
+                    >
+                      ☀️
+                    </button>
+                  </div>
+                </div>
+
+                <div class="field" style="margin-top: 20px">
+                  <label id="bg-color" for="color">Background Colour</label>
+                  <div class="colour-grid" id="colour-grid">
+                    <button
+                      type="button"
+                      class="colour-swatch selected"
+                      style="background: #fce4ec"
+                      data-colour="#fce4ec"
+                      onclick="selectColour(this)"
+                    ></button>
+                    <button
+                      type="button"
+                      class="colour-swatch"
+                      style="background: #fdf3e3"
+                      data-colour="#fdf3e3"
+                      onclick="selectColour(this)"
+                    ></button>
+                    <button
+                      type="button"
+                      class="colour-swatch"
+                      style="background: #e8f5e9"
+                      data-colour="#e8f5e9"
+                      onclick="selectColour(this)"
+                    ></button>
+                    <button
+                      type="button"
+                      class="colour-swatch"
+                      style="background: #e3f2fd"
+                      data-colour="#e3f2fd"
+                      onclick="selectColour(this)"
+                    ></button>
+                    <button
+                      type="button"
+                      class="colour-swatch"
+                      style="background: #f3e5f5"
+                      data-colour="#f3e5f5"
+                      onclick="selectColour(this)"
+                    ></button>
+                    <button
+                      type="button"
+                      class="colour-swatch"
+                      style="background: #fce8e4"
+                      data-colour="#fce8e4"
+                      onclick="selectColour(this)"
+                    ></button>
+                    <button
+                      type="button"
+                      class="colour-swatch"
+                      style="background: #fff8e1"
+                      data-colour="#fff8e1"
+                      onclick="selectColour(this)"
+                    ></button>
+                    <button
+                      type="button"
+                      class="colour-swatch"
+                      style="background: #f0f4c3"
+                      data-colour="#f0f4c3"
+                      onclick="selectColour(this)"
+                    ></button>
+                    <button
+                      type="button"
+                      class="colour-swatch"
+                      style="background: #e0f7fa"
+                      data-colour="#e0f7fa"
+                      onclick="selectColour(this)"
+                    ></button>
+                    <button
+                      type="button"
+                      class="colour-swatch"
+                      style="background: #fce4b4"
+                      data-colour="#fce4b4"
+                      onclick="selectColour(this)"
+                    ></button>
+                  </div>
+                  <div class="field-hint" style="margin-top: 8px">
+                    Used as the icon background colour in category cards.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- DANGER ZONE (visible in edit mode — remove display:none via server templating) -->
+            <div class="danger-zone" id="danger-zone">
+              <div class="danger-header">
+                <div class="danger-title">⚠️ Danger Zone</div>
+              </div>
+              <div class="danger-body">
+                <div class="danger-desc">
+                  Deleting this category will affect all products currently
+                  assigned to it. Products will <strong>not</strong> be deleted,
+                  but they will become uncategorised. This action cannot be
+                  undone.
+                </div>
+                <button class="btn btn-danger">Delete Category</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <script>
+      const charCountEl = document.getElementById("char-count");
+      const descInput = document.getElementById("cat-desc-input");
+      let selectedEmoji =
+        document.getElementById("category-icon").value.trim() || "🌹";
+      let selectedColour =
+        document.getElementById("category-colour").value.trim() || "#fce4ec";
+
+      document.querySelectorAll(".emoji-opt").forEach((e) => {
+        if (e.dataset.emoji === selectedEmoji) {
+          e.classList.add("selected");
+        } else {
+          e.classList.remove("selected");
+        }
+      });
+      document.querySelectorAll(".colour-swatch").forEach((e) => {
+        if (e.dataset.colour === selectedColour) {
+          e.classList.add("selected");
+        } else {
+          e.classList.remove("selected");
+        }
+      });
+      // Update character count
+      descInput.addEventListener("input", () => {
+        const currentLength = descInput.value.length;
+        console.log(currentLength, "desc length");
+        const remaining = 255 - currentLength;
+        charCountEl.textContent = remaining;
+      });
+
+      function selectEmoji(el) {
+        document
+          .querySelectorAll(".emoji-opt")
+          .forEach((e) => e.classList.remove("selected"));
+        el.classList.add("selected");
+        selectedEmoji = el.dataset.emoji;
+        document.getElementById("category-icon").value = selectedEmoji;
+      }
+
+      function selectColour(el) {
+        document
+          .querySelectorAll(".colour-swatch")
+          .forEach((s) => s.classList.remove("selected"));
+        el.classList.add("selected");
+        selectedColour = el.dataset.colour;
+        document.getElementById("category-colour").value = selectedColour;
+      }
+    </script>
+  </body>
+</html>

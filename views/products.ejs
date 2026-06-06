@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumière — Products</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link href="/styles/pages/products.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-eyebrow">Beauty Inventory</div>
+        <div class="logo-name">Lu<em>mière</em></div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Overview</div>
+        <a href="/" class="nav-link">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+          </svg>
+          Dashboard
+        </a>
+        <div class="nav-section-label">Inventory</div>
+        <a href="/categories" class="nav-link">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path d="M4 6h16M4 10h16M4 14h10M4 18h7" />
+          </svg>
+          Categories
+        </a>
+        <a href="/products" class="nav-link active">
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path
+              d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
+            />
+          </svg>
+          Products
+        </a>
+      </nav>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <h1 class="page-title">All <span>Products</span></h1>
+        <div class="topbar-actions">
+          <a href="/products/new" class="btn btn-primary">+ Add Product</a>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- FILTER BAR -->
+        <form method="get">
+          <div class="filter-bar">
+            <div class="search-wrap">
+              <span class="search-icon">🔍</span>
+              <input
+                name="name"
+                class="search-input"
+                type="search"
+                placeholder="Search products or brands…"
+              />
+            </div>
+            <select name="categoryId" class="filter-select">
+              <option value="" disabled selected>All Categories</option>
+              <% categories.forEach(category => { %>
+                <option value="<%= category.id %>"><%= category.name %></option>
+              <% }) %>
+            </select>
+            <select name="filter" class="filter-select">
+              <option value="" disabled selected>All</option>
+              <option value="in-stock">In Stock</option>
+              <option value="low-stock">Low Stock</option>      
+              <option value="out-of-stock">Out of Stock</option>
+            </select>
+            <button type="submit"  class="btn btn-primary">Search</button>
+          </div>
+        </form>
+    
+          <!-- RESULTS BAR -->
+        <div class="results-bar">
+              <% if (products.length > 0) { %>
+          <span class="results-count"
+            >Showing <strong><%= products.length %></strong> products</span
+          >
+          <div class="view-toggle">
+            <button class="view-btn active" title="Table view">☰</button>
+          </div>
+             <% } %>
+        </div> 
+     
+      
+        <!-- TABLE -->
+        <div class="table-card">
+          <div style="overflow-x: auto">
+            <% if (products.length === 0) { %>
+              <div class="empty-state">
+                <div class="empty-icon">🧴</div>
+                <h3 class="empty-title">No products yet</h3>
+                <p class="empty-desc">Start building your inventory by adding your first product.</p>
+                <a href="/products/new" class="btn btn-primary">+ Add First Product</a>
+              </div>
+            <% } else { %>
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Brand</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Expiry Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+   
+              <tbody>          
+                <% products.forEach(product => { %>
+                  <tr>
+                  <td>
+                    <div class="product-cell">
+                      <div class="product-swatch" style="background:<%= product.category_color %>; ">
+                        <%= product.category_icon %>
+                      </div>
+                      <div>
+                        <div class="product-name">
+                          <%= product.name %>
+                        </div>
+                        <div class="product-brand"><%= product.size %> · <%= product.country_of_origin %></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="category-pill"><%= product.category_name%></span></td>
+                  <td style="color: var(--text-muted); font-size: 13px">
+                    <%= product.brand %>
+                  </td>
+                  <td><span class="price"><%= product.price %></span></td>
+                  <td>
+                    <span class="stock-badge <% if (product.quantity >= 10) { %>
+                     stock-good
+                    <% } %> <% if (product.quantity < 10) { %>
+                     stock-low
+                    <% } %> <% if (product.quantity === 0) { %>
+                     stock-out
+                    <% } %> "
+                      ><span class="stock-dot"></span>
+                      <%= product.quantity %> units</span
+                    >
+                  </td>
+                  <td>
+                    <span class="product-brand"><%= new Date(product.expiry_date).toLocaleDateString('en-US', { year: 'numeric', month: 'short' }) %></span>
+                  </td>
+                  <td>
+                    <div class="action-btns">
+                      <a href="/products/<%= product.id %>/edit" class="icon-btn">✏️</a
+                      >
+                      <form action="/products/<%= product.id %>/delete" method="post">
+                        <button type="submit" class="icon-btn delete">🗑</a>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              <% }) %>
+              </tbody>
+            </table>
+            <!-- PAGINATION -->
+          <div class="pagination"></div>
+          <% } %>  
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </body>
+  <script>
+    document.querySelector('input[name="name"]').addEventListener('keydown', e => {
+      if (e.key === 'Enter') e.preventDefault();
+    });
+  </script>
+</html>
