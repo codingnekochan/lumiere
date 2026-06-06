@@ -9,7 +9,7 @@ const getHome = async (req, res) => {
   const outOfStockProducts = await Products.getOutofStockCount();
   const mostRecentProducts = await Products.getMostRecentProducts(); 
   res.render("index", {
-    totalProducts : 0,
+    totalProducts,
     totalCategories,
     topCategories,
     lowStockProducts,
