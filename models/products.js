@@ -32,7 +32,6 @@ class Products {
     return rows;
   }
   static async getAllProducts({ name, categoryId, filter }) {
-    console.log("get all products with options", { name, categoryId, filter });
     const conditions = [];
     if (name) {
       conditions.push(`p.name ILIKE '%${name}%' OR p.brand ILIKE '%${name}%'`);
@@ -52,7 +51,6 @@ class Products {
 
     const whereQuery =
       conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
-    console.log("where query", whereQuery);
 
     const { rows } = await pool.query(
       `

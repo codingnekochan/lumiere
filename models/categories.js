@@ -68,7 +68,6 @@ class Categories {
     );
   }
   static async deleteCategory(id) {
-    console.log("delete category id", id);
     await pool.query(
       `
         DELETE FROM categories WHERE id = $1;`,

@@ -401,7 +401,6 @@
       // Update character count
       descInput.addEventListener("input", () => {
         const currentLength = descInput.value.length;
-        console.log(currentLength, "desc length");
         const remaining = 255 - currentLength;
         charCountEl.textContent = remaining;
       });

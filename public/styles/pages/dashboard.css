@@ -280,8 +280,8 @@ empty-state {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  margin-top: 70px;
   text-align: center;
+  margin-top: 30px;
 }
 .stat-card::before {
   content: "";

@@ -26,7 +26,6 @@ const getAddCategoryForm = (req, res) => {
 const getUpdateCategoryForm = async (req, res) => {
   const { id } = req.params;
   const category = await Categories.getCategoryById(id);
-  console.log("categories fetched", category);
   res.render("categoryForm", { title: "Edit", category });
 };
 
@@ -45,7 +44,7 @@ const addCategory = [
     try {
       const error = validationResult(req);
       if (!error.isEmpty()) {
-        console.log("validation error", error.array());
+        console.error("validation error", error.array());
         return res
           .status(400)
           .render("categoryForm", { title: "Add", errors: error.array() });
@@ -64,11 +63,10 @@ const updateCategory = [
   validateCategoryForm,
   async (req, res) => {
     const { id } = req.params;
-    console.log("update category id", id);
     try {
       const error = validationResult(req);
       if (!error.isEmpty()) {
-        console.log("validation error", error.array());
+        console.error("validation error", error.array());
         return res
           .status(400)
           .render("categoryForm", { title: "Edit", errors: error.array() });
@@ -84,7 +82,6 @@ const updateCategory = [
 ];
 
 const deleteCategory = async (req, res) => {
-  console.log("delete category id", req.params.id);
   try {
     await Categories.deleteCategory(req.params.id);
     return res.redirect("/categories");

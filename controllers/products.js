@@ -43,7 +43,6 @@ const getUpdateProductForm = async (req, res) => {
     const { id } = req.params;
     const categories = await Categories.getAllCategories();
     const product = await Products.getProductById(id);
-    console.log("product ot edit", product);
     return res.render("productForm", { title: "Edit", product, categories });
   } catch (error) {
     console.error("Error fetching product:", error);
@@ -66,11 +65,10 @@ const getProducts = async (req, res) => {
 const addProduct = [
   validateProductData,
   async (req, res) => {
-    console.log("product add requeest", req.body);
     try {
       const errors = validationResult(req);
       if (!errors.isEmpty()) {
-        console.log("validation error", errors.array());
+        console.error("validation error", errors.array());
         return res
           .status(400)
           .render("productForm", { title: "Add", errors: errors.array() });
@@ -105,11 +103,10 @@ const addProduct = [
 const updateProduct = [
   validateProductData,
   async (req, res) => {
-    console.log("product edit requeest", req.body);
     try {
       const errors = validationResult(req);
       if (!errors.isEmpty()) {
-        console.log("validation error", errors.array());
+        console.error("validation error", errors.array());
         return res
           .status(400)
           .render("productForm", { title: "Edit", errors: errors.array() });
